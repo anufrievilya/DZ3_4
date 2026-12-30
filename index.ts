@@ -1,7 +1,7 @@
-// Тип способа получения заказа: только самовывоз или курьер.
+// Тип способа получения заказа
 type DeliveryMethod = "pickup" | "courier"
 
-// Описание одного заказа мастерской.
+// Описание одного заказа мастерской
 interface Order {
   title: string
   price: number
@@ -10,7 +10,7 @@ interface Order {
   urgent: boolean
 }
 
-// Все проверочные заказы из условия идут в таком порядке.
+// Все проверочные заказы из условия.
 const orders: Order[] = [
   {
     title: "Набор стикеров",
@@ -42,11 +42,11 @@ const orders: Order[] = [
   },
 ]
 
-// Проверяем значения заказа во время выполнения программы.
-// Если заказ правильный, возвращаем null, а если нет — текст ошибки.
+// Проверяем значения заказа во время выполнения.
+// Если заказ правильный, возвращаем null, иначе текст ошибки.
 function validateOrder(order: Order): string | null {
   if (typeof order.title !== "string" || order.title.trim() === "") {
-    // Вложенный шаблон: если в названии только пробелы, добавляем подсказку.
+    // Используем вложенный шаблон если в названии только пробелы, добавляем подсказку.
     const hasOnlySpaces = typeof order.title === "string" && order.title.length > 0
     return `название не должно быть пустым${hasOnlySpaces ? ` (сейчас там только пробелы)` : ""}`
   }
@@ -70,7 +70,7 @@ function validateOrder(order: Order): string | null {
   return null
 }
 
-// Считаем подытог, доставку, срочность и итоговую сумму заказа.
+// Расчет подытог, доставку, срочность и итоговую сумму заказа.
 function calculateOrder(order: Order) {
   const subtotal = order.price * order.count
   const deliveryCost = order.delivery === "courier" ? 300 : 0
@@ -81,7 +81,6 @@ function calculateOrder(order: Order) {
 }
 
 // Сначала проверяем заказ. Если он с ошибкой, печатаем только её.
-// Для правильного заказа считаем и печатаем сумму.
 function printOrder(order: Order): void {
   const errorText = validateOrder(order)
 
@@ -98,5 +97,5 @@ function printOrder(order: Order): void {
   console.log(line)
 }
 
-// Печатаем все заказы по порядку.
+// Печатаем все заказы.
 orders.forEach((order) => printOrder(order))

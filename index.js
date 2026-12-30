@@ -1,5 +1,5 @@
 "use strict";
-// Все проверочные заказы из условия идут в таком порядке.
+// Проверочные заказы идут в таком порядке.
 const orders = [
     {
         title: "Набор стикеров",
@@ -30,11 +30,11 @@ const orders = [
         urgent: false,
     },
 ];
-// Проверяем значения заказа во время выполнения программы.
-// Если заказ правильный, возвращаем null, а если нет — текст ошибки.
+// Проверка значения заказа во время выполнения.
+// Если правильный, возвращаем null, а если нет, то текст ошибки.
 function validateOrder(order) {
     if (typeof order.title !== "string" || order.title.trim() === "") {
-        // Вложенный шаблон: если в названии только пробелы, добавляем подсказку.
+        // Добавляем вложенный шаблон,  если в названии только пробелы, добавляем подсказку.
         const hasOnlySpaces = typeof order.title === "string" && order.title.length > 0;
         return `название не должно быть пустым${hasOnlySpaces ? ` (сейчас там только пробелы)` : ""}`;
     }
@@ -52,7 +52,7 @@ function validateOrder(order) {
     }
     return null;
 }
-// Считаем подытог, доставку, срочность и итоговую сумму заказа.
+// Просчитываем подытог, доставку и срочность, а так же итоговую сумму заказа.
 function calculateOrder(order) {
     const subtotal = order.price * order.count;
     const deliveryCost = order.delivery === "courier" ? 300 : 0;
@@ -73,5 +73,5 @@ function printOrder(order) {
         `срочность: ${result.urgentCost} | итого: ${result.total}`;
     console.log(line);
 }
-// Печатаем все заказы по порядку.
+// Печатаем все заказы.
 orders.forEach((order) => printOrder(order));
